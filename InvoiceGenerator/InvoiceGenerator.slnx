@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../Business/Business.csproj" Id="32e8a955-2764-41a3-9e22-8c2912c1d917" />
+  <Project Path="../Data/Data.csproj" Id="44f8770b-cfeb-4981-9f77-636405c94e20" />
+  <Project Path="../Domain/Domain.csproj" Id="b5a5c99c-ba40-42ea-8b70-50c025690bf9" />
+  <Project Path="InvoiceGenerator.csproj" />
+</Solution>

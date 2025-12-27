@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Invoice Management System</h1>
+            <p class="subtitle">Manage your templates and invoices efficiently</p>
+        </header>
+
+        <!-- Templates Section -->
+        <section class="card">
+            <div class="card-header">
+                <h2>🗂️ Invoice Templates</h2>
+                <button class="btn btn-primary" onclick="openTemplateModal()">
+                    <span>➕</span> New Template
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="templatesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Pattern</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="templatesBody">
+                        <tr>
+                            <td colspan="4" class="empty-state">Loading templates...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Generate Invoice Section -->
+        <section class="card">
+            <div class="card-header">
+                <h2>✨ Generate New Invoice</h2>
+            </div>
+            <div class="generate-section">
+                <div class="form-group">
+                    <label for="templateSelect">Select Template:</label>
+                    <select id="templateSelect" class="form-control">
+                        <option value="">-- Select a template --</option>
+                    </select>
+                </div>
+                <button class="btn btn-success" onclick="generateInvoice()">
+                    <span>🚀</span> Generate Invoice
+                </button>
+            </div>
+        </section>
+
+        <!-- Invoices Section -->
+        <section class="card">
+            <div class="card-header">
+                <h2>📄 Generated Invoices</h2>
+                <button class="btn btn-secondary" onclick="loadInvoices()">
+                    <span>🔄</span> Refresh
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="invoicesTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Invoice Number</th>
+                            <th>Next Invoice</th>
+                            <th>Date</th>
+                            <th>Current Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">Loading invoices...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- New Template Modal -->
+    <div id="templateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>➕ Create New Template</h3>
+                <span class="close" onclick="closeTemplateModal()">&times;</span>
+            </div>
+            <form id="templateForm" onsubmit="createTemplate(event)">
+                <div class="form-group">
+                    <label for="templateName">Name: <span class="required">*</span></label>
+                    <input type="text" id="templateName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="templatePattern">Pattern: <span class="required">*</span></label>
+                    <input type="text" id="templatePattern" class="form-control" required minlength="5">
+                    <small class="form-hint">Minimum 5 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="templateDescription">Description:</label>
+                    <textarea id="templateDescription" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeTemplateModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Template</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

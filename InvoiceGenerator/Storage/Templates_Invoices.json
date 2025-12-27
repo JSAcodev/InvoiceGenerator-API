@@ -1,0 +1,8 @@
+[
+  {
+    "id": "70fdc78b-f41d-4320-9553-30624529fd2f",
+    "name": "Test Invoice",
+    "pattern": "INVC-{YEAR}{mm}-{dd}-{number:7}",
+    "description": ""
+  }
+]

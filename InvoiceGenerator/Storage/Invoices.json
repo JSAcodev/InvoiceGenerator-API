@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Test Invoice",
+    "invoiceNumber": "invc-202512-26-0000001",
+    "nextInvoice": "invc-202512-26-0000002",
+    "date": "2025-12-26T15:59:17.4729125-06:00",
+    "pattern": "INVC-{YEAR}{mm}-{dd}-{number:7}",
+    "currentValue": 1
+  }
+]
